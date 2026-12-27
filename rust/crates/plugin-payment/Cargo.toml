@@ -1,0 +1,17 @@
+[package]
+name = "plugin-payment"
+version = "0.1.0"
+edition = "2021"
+description = "samp-payment ditulis ulang Rust di ABI plugin Fase 8: PAY_ multi-provider + QRIS_ kompatibel"
+license = "MIT"
+
+[lib]
+name = "plugin_payment"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+samp-plugin-sdk = { path = "../samp-plugin-sdk" }
+serde_json = "1.0"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std"] }
+webpki-roots = "0.26"
+base64 = "0.22"

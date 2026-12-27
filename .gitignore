@@ -12,3 +12,4 @@ qris.cfg
 
 # Log server/plugin
 *.log
+rust/target/

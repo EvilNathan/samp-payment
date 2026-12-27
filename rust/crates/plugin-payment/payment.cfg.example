@@ -1,0 +1,101 @@
+# =====================================================================
+# Example configuration for the samp-payment plugin.
+#
+# How to use: copy this file to "payment.cfg" in the server folder
+# (next to server.cfg / the open.mp config.json), then fill in your
+# own keys. The legacy name "qris.cfg" is also read and overrides
+# payment.cfg when both exist. Every key can also be set through an
+# environment variable (QRIS_<KEY> or PAY_<KEY>, upper case), which
+# takes precedence over the file.
+#
+# WARNING: the real payment.cfg / qris.cfg contains server keys and
+# secret keys. NEVER commit it to git, never upload it to a public
+# repository, and never share it with anyone. This example file
+# contains no real keys and is safe to keep in the repo.
+# =====================================================================
+
+# Default payment provider: midtrans, xendit, paypal, stripe or
+# nowpayments. Scripts can still pick another provider per payment.
+provider=midtrans
+
+# --- Midtrans ---------------------------------------------------------
+# Server Key from the Midtrans dashboard (Settings > Access Keys).
+# Sandbox keys start with "SB-Mid-server-", production keys with
+# "Mid-server-".
+midtrans_server_key=
+
+# 0 = sandbox (test mode, no real money), 1 = production (real money).
+midtrans_production=0
+
+# QRIS acquirer requested from Midtrans, e.g. gopay or airpay shopee.
+midtrans_acquirer=gopay
+
+# --- Xendit -----------------------------------------------------------
+# Secret API Key from the Xendit dashboard
+# (Settings > Developers > API Keys). Test vs live is decided by the
+# key itself, not by the host.
+xendit_secret_key=
+
+# Callback Verification Token from the Xendit dashboard
+# (Settings > Developers > Webhooks), used to verify webhooks.
+xendit_callback_token=
+
+# --- Webhook ----------------------------------------------------------
+# Bind address of the plugin's local webhook server. Keep 127.0.0.1
+# when a reverse proxy (nginx/Caddy) forwards traffic from the
+# internet; do not bind 0.0.0.0 without additional protection.
+webhook_bind=127.0.0.1
+
+# Local webhook port. Make sure it does not clash with another port
+# and is NOT exposed directly to the internet when using a proxy.
+webhook_port=7780
+
+# Webhook paths registered in each provider dashboard, e.g.
+# https://pay.example.com/qris/midtrans
+webhook_path_midtrans=/qris/midtrans
+webhook_path_xendit=/qris/xendit
+
+# --- Polling & expiry -------------------------------------------------
+# Fallback when a webhook never arrives: the plugin asks the provider
+# for the transaction status every this many seconds.
+poll_interval_seconds=15
+
+# Default QRIS code lifetime before it expires, in seconds
+# (900 = 15 minutes).
+default_expiry_seconds=900
+
+# --- PayPal (Orders API v2) -------------------------------------------
+# developer.paypal.com > Apps & Credentials (Sandbox / Live are
+# separate apps).
+paypal_client_id=
+paypal_client_secret=
+# Webhook ID from the webhook subscription in the same app; webhook
+# URL: https://pay.example.com/payment/paypal
+paypal_webhook_id=
+paypal_production=0
+
+# --- Stripe (hosted Checkout) -----------------------------------------
+# dashboard.stripe.com > Developers > API keys (sk_test_... /
+# sk_live_...)
+stripe_secret_key=
+# Webhook endpoint signing secret (whsec_...), URL:
+# https://pay.example.com/payment/stripe
+stripe_webhook_secret=
+# Empty = every payment method active on the Stripe account/dashboard.
+# Set a comma-separated list to restrict them, e.g. card,link,grabpay
+stripe_payment_method_types=
+
+# --- NOWPayments (crypto) ---------------------------------------------
+nowpayments_api_key=
+nowpayments_ipn_secret=
+
+# --- Hosted checkout return pages -------------------------------------
+# Your own static pages the player lands on after paying / cancelling.
+checkout_success_url=https://example.com/payment/success
+checkout_cancel_url=https://example.com/payment/cancel
+
+# Webhook paths for the newer providers (match what you register in
+# each dashboard):
+webhook_path_paypal=/payment/paypal
+webhook_path_stripe=/payment/stripe
+webhook_path_nowpayments=/payment/nowpayments

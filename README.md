@@ -1,3 +1,25 @@
+# samp-payment — Rust port (Fase 8)
+
+> **Rust rewrite** for [samp-server-rust](https://github.com/NathanKanaeru/samp-rust)
+> (Pawn gamemode/filterscript unchanged, plugin in Rust, 64-bit ABI v1).
+> Source: [`rust/crates/plugin-payment`](rust/crates/plugin-payment) —
+> 34 natives (`PAY_` 18 + `QRIS_` 16), 10 forwards, identical
+> `.inc`/config/order-id/QR-matrix behavior to the C++ v0.1.0 below.
+> QA: 78 host tests green (mock gateways, webhook signature fixtures,
+> QR matrix bit-identical to the C++ encoder); see
+> [`rust/crates/plugin-payment/QA-LEDGER.md`](rust/crates/plugin-payment/QA-LEDGER.md).
+> Live sandbox re-proof of the Rust build is pending provider keys.
+> Build: `cd rust && cargo build --release -p plugin-payment`
+> (cdylib), or static-link via the server `plugin-payment` feature.
+>
+> Credits: original plugin by **Farhan (NathanKanaeru)**; QR encoder
+> algorithm after Nayuki's qrcodegen (MIT). Licence: MIT (unchanged,
+> see [LICENSE](LICENSE)). This repository is a fork of
+> [NathanKanaeru/samp-payment](https://github.com/NathanKanaeru/samp-payment);
+> the original C++ documentation follows below.
+
+---
+
 # samp-payment
 
 [![Build](https://github.com/NathanKanaeru/samp-payment/actions/workflows/build.yml/badge.svg)](https://github.com/NathanKanaeru/samp-payment/actions/workflows/build.yml)
